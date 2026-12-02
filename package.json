@@ -1,0 +1,38 @@
+{
+  "name": "floorlead",
+  "private": true,
+  "description": "One manager, many agents: a desktop app where an Office Manager hires and runs CLI coding agents (Claude Code, Codex, Gemini CLI) on your project.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @floorlead/desktop dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "changeset": "changeset",
+    "art:clean": "node --experimental-strip-types --no-warnings=ExperimentalWarning packages/art-tools/src/cli.ts",
+    "art:picture": "node --experimental-strip-types --no-warnings=ExperimentalWarning packages/art-tools/src/picture.ts",
+    "art:character": "node --experimental-strip-types --no-warnings=ExperimentalWarning packages/art-tools/src/character.ts"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.0.3",
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.19.0",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

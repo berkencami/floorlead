@@ -1,0 +1,22 @@
+{
+  "name": "@floorlead/art-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Turns generated pixel-art images into clean sprites on Floorlead's palette and pixel grid.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "pixel-clean": "./src/cli.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/pngjs": "^6.0.5"
+  }
+}

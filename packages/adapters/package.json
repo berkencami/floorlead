@@ -1,0 +1,20 @@
+{
+  "name": "@floorlead/adapters",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Agent CLI adapters: turn Floorlead's agent definitions into each CLI's launch and hook formats.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@floorlead/core": "workspace:*",
+    "@floorlead/transport": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

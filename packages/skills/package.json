@@ -1,0 +1,15 @@
+{
+  "name": "@floorlead/skills",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Floorlead's built-in skills for the Office Manager and its workers (Agent Skills format).",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

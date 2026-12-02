@@ -1,0 +1,18 @@
+{
+  "name": "@floorlead/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Floorlead domain model and policy. Pure TypeScript: no Electron, no processes, no file system.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

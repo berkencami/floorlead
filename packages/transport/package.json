@@ -1,0 +1,21 @@
+{
+  "name": "@floorlead/transport",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The local channel between agent hooks and Floorlead: newline-delimited JSON over a unix socket or named pipe.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@floorlead/platform": "workspace:*"
+  }
+}

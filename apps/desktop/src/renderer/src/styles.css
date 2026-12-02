@@ -1,0 +1,1478 @@
+/* Floorlead UI. Tokens and rules: apps/desktop/DESIGN.md. Components use the variables below,
+   never raw values. */
+
+:root {
+  color-scheme: light;
+
+  /* Warm daylight: cream panels with plum-ink text around the office, all from the art palette
+     (art/palette.hex). Dark wood frames the window; the terminal stays dark for reading. */
+  --bg: #4a3038;
+  --surface: #f6e3bd;
+  --raised: #fff7e6;
+  --hover: #f6e3bd;
+  --border: rgb(43 29 35 / 16%);
+  --border-strong: rgb(43 29 35 / 32%);
+
+  --text: #2b1d23;
+  --text-2: #6e4a45;
+  --text-3: #9a6a52;
+
+  --accent: #5e9a5c;
+  --accent-strong: #3f6b4e;
+  --accent-soft: rgb(94 154 92 / 18%);
+  --on-accent: #fff7e6;
+  --attention: #d98e2b;
+  --attention-soft: rgb(242 193 78 / 30%);
+  --ok: #5e9a5c;
+  --ok-soft: rgb(94 154 92 / 16%);
+  --danger: #a8434b;
+  --danger-soft: rgb(224 113 107 / 20%);
+  --working: #5b7fb8;
+  --stage: #4a3038;
+
+  /* Dark wood (title bar, the terminal frame) and the terminal's own colours. */
+  --wood: #9a6a52;
+  --wood-dark: #6e4a45;
+  --night: #2b1d23;
+  --on-night: #f6e3bd;
+
+  /* Palette colours used as fills: light green, gold, sand, rose. */
+  --leaf: #9cc76b;
+  --gold: #f2c14e;
+  --sand: #e3bf8a;
+  --rose: #e0716b;
+
+  --font: Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, Menlo, monospace;
+
+  --r-control: 6px;
+  --r-card: 10px;
+  --r-dialog: 14px;
+  --shadow: 0 18px 48px rgb(43 29 35 / 45%);
+  --focus: 0 0 0 2px rgb(94 154 92 / 55%);
+
+  /* Pixel UI: the ink outline, the panel fill and its highlight. */
+  --px-ink: #2b1d23;
+  --px-panel: #f6e3bd;
+  --px-bevel: #fff7e6;
+  --pixel: 'Pixelify Sans', var(--font);
+
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+  font-feature-settings: 'tnum' 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+::selection {
+  background: rgb(242 193 78 / 45%);
+}
+
+/* Pixel scrollbars: a wooden thumb in a sand track (assets/ui/scroll-*.png). */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-style: solid;
+  border-width: 6px;
+  border-image: url('./assets/ui/scroll-thumb.png') 3 fill / 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.1);
+}
+
+::-webkit-scrollbar-track {
+  border-style: solid;
+  border-width: 6px;
+  border-image: url('./assets/ui/scroll-track.png') 3 fill / 6px;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* ---------- Buttons ---------- */
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  font: inherit;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--raised);
+  border: 2px solid var(--px-ink);
+  border-radius: 0;
+  box-shadow: inset 0 -2px 0 var(--sand);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    color 0.12s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* The one primary button: the green pixel button sprite (assets/ui/button*.png). */
+button.primary {
+  color: var(--text);
+  background: none;
+  border-style: solid;
+  border-width: 6px 6px 8px;
+  border-image: url('./assets/ui/button.png') 3 3 4 3 fill / 6px 6px 8px;
+  box-shadow: none;
+  image-rendering: pixelated;
+  font-family: var(--pixel);
+  font-weight: 600;
+  padding: 0 8px;
+}
+
+button.primary:hover:not(:disabled) {
+  background: none;
+  border-image-source: url('./assets/ui/button-hover.png');
+}
+
+button.primary:active:not(:disabled) {
+  border-width: 6px 6px 6px;
+  border-image: url('./assets/ui/button-pressed.png') 3 3 3 3 fill / 6px;
+  transform: translateY(2px);
+}
+
+.link-button,
+.tab-close,
+.tab-add {
+  height: 22px;
+  min-width: 22px;
+  padding: 0 6px;
+  color: var(--text-3);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.link-button:hover:not(:disabled),
+.tab-close:hover:not(:disabled),
+.tab-add:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.icon-button {
+  height: 28px;
+  min-width: 28px;
+  font-size: 15px;
+}
+
+.small-button {
+  height: 22px;
+  margin-left: 6px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+/* ---------- Inputs ---------- */
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--text);
+  background: none;
+  border-style: solid;
+  border-width: 6px;
+  border-image: url('./assets/ui/input-field.png') 3 fill / 6px;
+  border-radius: 0;
+  padding: 1px 4px;
+  min-width: 0;
+}
+
+/* The field frame without its fill, so the chevron (drawn as the background) shows. */
+select {
+  height: 32px;
+  padding: 0 22px 0 4px;
+  appearance: none;
+  border-image: url('./assets/ui/input-field.png') 3 / 6px;
+  background: url('./assets/ui/icon-chevron.png') right 2px center / 12px 8px no-repeat var(--raised);
+  image-rendering: pixelated;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-3);
+}
+
+input[type='checkbox'] {
+  appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: url('./assets/ui/checkbox.png') center / contain no-repeat;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+
+input[type='checkbox']:checked {
+  background-image: url('./assets/ui/checkbox-checked.png');
+}
+
+/* ---------- Text helpers ---------- */
+
+.muted {
+  color: var(--text-2);
+}
+
+.warn {
+  color: var(--attention);
+  white-space: nowrap;
+}
+
+.warn.wrap,
+.modal .warn,
+.modal .error {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  padding: 8px 12px;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border: 1px solid rgb(168 67 75 / 35%);
+  border-radius: var(--r-control);
+  overflow-wrap: anywhere;
+}
+
+.path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Status dots ---------- */
+
+.status::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: var(--text-3);
+}
+
+.status.waiting::before,
+.status.idle::before {
+  background: var(--ok);
+}
+
+.status.working::before,
+.status.starting::before {
+  background: var(--working);
+  box-shadow: 0 0 0 3px rgb(98 182 255 / 18%);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.status.error::before,
+.status.exited::before {
+  background: var(--danger);
+}
+
+.status.stopped::before {
+  background: var(--text-3);
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 5px rgb(98 182 255 / 4%);
+  }
+}
+
+/* ---------- Shell ---------- */
+
+.shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 10px 0 14px;
+  color: var(--on-night);
+  background: var(--bg);
+  border-bottom: 2px solid var(--px-ink);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 6px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* The Floorlead mark: a tiny desk with a glowing screen (art/README.md), 21 × 22 art pixels. */
+.brand-mark {
+  display: inline-block;
+  flex: none;
+  width: 21px;
+  height: 22px;
+  background: url('./assets/logo-mark.png') center / contain no-repeat;
+  image-rendering: pixelated;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+/* ---------- Tabs ---------- */
+
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  align-self: stretch;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* A wooden tab sprite (assets/ui/tab.png); the open project's tab is cream and taller. */
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  max-width: 220px;
+  height: 30px;
+  padding: 0 2px 0 4px;
+  color: var(--text);
+  border-style: solid;
+  border-width: 8px 8px 0;
+  border-image: url('./assets/ui/tab.png') 4 4 0 4 fill / 8px 8px 0;
+  image-rendering: pixelated;
+  border-radius: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+
+.tab:hover {
+  filter: brightness(1.08);
+}
+
+.tab.active {
+  height: 34px;
+  border-image-source: url('./assets/ui/tab-active.png');
+}
+
+.tab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.tab .status::before {
+  margin-right: 2px;
+}
+
+.tab-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.tab-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--attention);
+  color: var(--px-ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.tab-close {
+  opacity: 0;
+}
+
+.tab:hover .tab-close,
+.tab.active .tab-close,
+.tab-close:focus-visible {
+  opacity: 1;
+}
+
+.tab-add {
+  flex: none;
+  height: 28px;
+  min-width: 28px;
+  font-size: 16px;
+}
+
+/* ---------- Run banner ---------- */
+
+.runbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 36px;
+  padding: 4px 10px 4px 16px;
+  background: var(--accent-soft);
+  border-top: 1px solid var(--border);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.runbar > span:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.runbar .muted {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.runbar.paused {
+  background: rgb(43 29 35 / 5%);
+  box-shadow: inset 3px 0 0 var(--text-3);
+}
+
+.runbar.finishing,
+.runbar.interrupted {
+  background: var(--attention-soft);
+  box-shadow: inset 3px 0 0 var(--attention);
+}
+
+.runbar-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* ---------- Stage: office + terminal ---------- */
+
+.office {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  /* A dotted board the room stands on, like a design canvas. */
+  background:
+    radial-gradient(circle at 50% 50%, rgb(255 255 255 / 7%) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    var(--stage);
+}
+
+.office canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* ---------- Panels (windows and quest cards) ---------- */
+
+.pane h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.pane h2 .link-button {
+  margin-left: auto;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+
+.worker,
+.approval {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+/* Approvals: the attention colour, and only here. */
+
+.approvals h2 {
+  color: var(--attention);
+}
+
+.approval {
+  margin-bottom: 8px;
+  background: var(--attention-soft);
+  border-color: rgb(244 183 64 / 28%);
+}
+
+.approval-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.approval-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Lists */
+
+.team,
+.activity,
+.changes,
+.run-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Team */
+
+.worker {
+  cursor: pointer;
+  transition:
+    border-color 0.12s,
+    background 0.12s;
+}
+
+.worker:hover {
+  background: var(--raised);
+}
+
+.worker.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.worker-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.worker-head strong {
+  font-weight: 600;
+}
+
+.worker-head .status {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.worker-task,
+.worker-last,
+.report-text {
+  display: -webkit-box;
+  margin-top: 4px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.worker-last {
+  font-size: 12px;
+}
+
+.worker-report summary {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.worker-report[open] .report-text {
+  display: block;
+  max-height: 300px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.worker-cost {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+/* Activity: a quiet feed, coloured only when something needs a look. */
+
+.activity {
+  gap: 0;
+}
+
+.activity-item {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-item.kind-denied {
+  background: var(--danger-soft);
+  border-radius: var(--r-control);
+  border-bottom-color: transparent;
+}
+
+.activity-item.kind-approval,
+.activity-item.kind-limit,
+.activity-item.kind-breaker {
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--attention-soft);
+  border: none;
+  border-radius: var(--r-control);
+}
+
+.activity-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.badge {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.kind-denied .badge {
+  color: var(--danger);
+}
+
+.activity-text {
+  overflow-wrap: anywhere;
+}
+
+.activity-detail {
+  display: block;
+  margin-top: 4px;
+  padding: 4px 6px;
+  font-size: 11px;
+  color: var(--text-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: rgb(43 29 35 / 5%);
+  border-radius: 4px;
+}
+
+/* Changes */
+
+.changes {
+  gap: 1px;
+}
+
+.change {
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  min-height: 28px;
+  padding: 4px 8px;
+  font-weight: 400;
+  text-align: left;
+  background: transparent;
+  border-color: transparent;
+}
+
+.change:hover:not(:disabled) {
+  background: var(--surface);
+}
+
+.change-status {
+  flex: 0 0 60px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.change-status.s-new,
+.change-status.s-added {
+  color: var(--ok);
+}
+
+.change-status.s-deleted {
+  color: var(--danger);
+}
+
+.change-status.s-modified,
+.change-status.s-renamed {
+  color: var(--working);
+}
+
+.change-path {
+  font-family: var(--mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* The manager's plan, waiting for the user */
+
+.proposal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgb(139 147 255 / 40%);
+  border-radius: var(--r-card);
+  background: var(--accent-soft);
+}
+
+.pane .proposal h2 {
+  margin: 0;
+  color: var(--accent-strong);
+}
+
+.proposal-goal {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.proposal-plan {
+  max-height: 260px;
+  margin: 0;
+  padding: 10px;
+  overflow: auto;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--raised);
+  border: 2px solid var(--px-ink);
+  border-radius: 0;
+}
+
+.proposal p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.proposal .approval-actions {
+  margin-top: 0;
+}
+
+.proposal-note {
+  width: 100%;
+}
+
+/* Run report */
+
+.run-report {
+  padding: 14px;
+  border: 1px solid rgb(139 147 255 / 30%);
+  border-radius: var(--r-card);
+  background: var(--accent-soft);
+}
+
+.pane .run-report h2 {
+  color: var(--accent-strong);
+}
+
+.run-report h3 {
+  margin: 14px 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.run-report p {
+  margin: 4px 0;
+}
+
+.run-report dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 10px 0;
+}
+
+.run-report dt {
+  color: var(--text-3);
+}
+
+.run-report dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.run-list {
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.run-list li {
+  position: relative;
+  padding-left: 12px;
+}
+
+.run-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+.run-summary {
+  display: block;
+  white-space: pre-wrap;
+}
+
+.run-report > button {
+  margin-top: 12px;
+}
+
+/* ---------- Floating card over the office ---------- */
+
+.agent-card {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: min(340px, 60%);
+  max-height: calc(100% - 24px);
+  padding: 12px 14px;
+  overflow-y: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-card);
+  background: rgb(19 22 28 / 94%);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+}
+
+.agent-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.agent-card dl {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0;
+}
+
+.agent-card dl > div {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 8px;
+}
+
+.agent-card dt {
+  color: var(--text-3);
+}
+
+.agent-card dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.agent-card-text {
+  max-height: 140px;
+  margin-top: 10px;
+  padding-top: 10px;
+  overflow-y: auto;
+  color: var(--text-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Status bar ---------- */
+
+/* ---------- Welcome ---------- */
+
+.setup-check {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px 16px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+/* ---------- Dialogs ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: rgb(5 6 9 / 65%);
+  backdrop-filter: blur(2px);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(560px, 92vw);
+  max-height: 90vh;
+  padding: 22px 24px;
+  overflow-y: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-dialog);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.modal h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.modal h3 {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.modal p {
+  margin: 0;
+}
+
+.modal section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.field > span .muted {
+  font-weight: 400;
+  color: var(--text-3);
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgb(244 183 64 / 28%);
+  border-radius: var(--r-control);
+  background: var(--attention-soft);
+}
+
+/* Settings */
+
+.modal.settings {
+  width: min(780px, 94vw);
+}
+
+.modal .settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+
+.settings-grid h3,
+.settings-grid .span {
+  grid-column: 1 / -1;
+}
+
+.settings-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.settings-table th {
+  padding: 2px 8px 6px 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.settings-table td {
+  padding: 3px 8px 3px 0;
+}
+
+.settings-table input,
+.settings-table select {
+  width: 100%;
+}
+
+.settings-path {
+  margin-right: auto;
+  font-size: 11px;
+}
+
+/* Diff */
+
+.modal.diff-modal {
+  width: min(1000px, 96vw);
+}
+
+.modal .diff-title {
+  font-family: var(--mono);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.diff {
+  max-height: 65vh;
+  margin: 0;
+  padding: 10px 0;
+  overflow: auto;
+  line-height: 1.5;
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+}
+
+.diff span {
+  display: block;
+  padding: 0 12px;
+}
+
+.diff .add {
+  color: var(--accent-strong);
+  background: var(--ok-soft);
+}
+
+.diff .del {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.diff .hunk {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+/* xterm paints its own black behind the text; keep the terminal's night colour. */
+.terminal .xterm,
+.terminal .xterm-viewport,
+.terminal .xterm-screen {
+  background-color: var(--night) !important;
+}
+
+/* ---------- The top bar is the window's title bar ---------- */
+
+.topbar {
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.topbar button,
+.topbar .tab,
+.topbar input,
+.topbar select {
+  -webkit-app-region: no-drag;
+}
+
+/* Windows and Linux draw their window buttons over the right end (about 138 px). */
+:root[data-os='windows'] .topbar,
+:root[data-os='linux'] .topbar {
+  padding-right: 146px;
+}
+
+/* macOS draws its traffic lights at the left end. */
+:root[data-os='macos'] .topbar {
+  padding-left: 84px;
+}
+
+/* ---------- Empty states and the office hint ---------- */
+
+.empty-note {
+  margin: 0;
+  padding: 14px 12px;
+  color: var(--text-3);
+  font-size: 12px;
+  text-align: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-card);
+}
+
+.office-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1;
+  padding: 3px 8px;
+  font-size: 11px;
+  color: var(--text-2);
+  background: rgb(13 15 19 / 80%);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.office:hover .office-hint {
+  opacity: 1;
+  transition-delay: 0.6s;
+}
+
+/* ---------- Project notes ---------- */
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notes-intro {
+  margin: 0;
+  font-size: 12px;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--raised);
+  border: 2px solid var(--px-ink);
+  overflow-wrap: anywhere;
+}
+
+.note > span {
+  flex: 1;
+}
+
+.note-add {
+  display: flex;
+  gap: 6px;
+}
+
+.note-add input {
+  flex: 1;
+}
+
+/* ---------- Scheduled runs (settings) ---------- */
+
+.schedules-intro {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+}
+
+.schedule {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: var(--raised);
+  border: 2px solid var(--px-ink);
+}
+
+.schedule-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.schedule-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+.schedule-row input[type='number'] {
+  width: 64px;
+}
+
+.schedule-on,
+.schedule-days label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.schedule-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.schedules > button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.schedules-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* The brief (BriefPanel.tsx) */
+.brief {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 2px dashed transparent;
+  border-radius: 6px;
+  padding: 2px;
+}
+.brief.drop-over {
+  border-color: var(--leaf);
+  background: color-mix(in srgb, var(--leaf) 10%, transparent);
+}
+.brief-tabs {
+  display: flex;
+  gap: 4px;
+}
+.brief-tab {
+  flex: 1;
+}
+.brief-tab.active {
+  background: var(--leaf);
+  color: var(--on-night, #fff);
+}
+.brief-hint,
+.brief-error {
+  margin: 0;
+}
+.brief-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 340px;
+  overflow: auto;
+}
+.brief-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px;
+  border: 2px solid var(--wood);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--sand) 60%, transparent);
+}
+.brief-item.off {
+  opacity: 0.55;
+}
+.brief-thumb {
+  width: 56px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid var(--wood);
+}
+.brief-thumb-kind {
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: bold;
+  background: var(--night);
+  color: var(--on-night, #fff);
+}
+.brief-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.brief-name {
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.brief-facts {
+  font-size: 12px;
+}
+.brief-note {
+  width: 100%;
+  font-size: 12px;
+}
+.brief-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.brief-use {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+}
+.brief-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.task-brief {
+  font-size: 11px;
+  margin-top: 2px;
+}
+.proposal-brief {
+  margin: 4px 0;
+}
+
+/* ---------- Project map (in the notes panel) ---------- */
+
+.map-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.map-status > span:first-child {
+  flex: 1;
+}
+
+.map-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.map-text {
+  margin: 0;
+  max-height: 46vh;
+  overflow: auto;
+  padding: 8px 10px;
+  background: var(--raised);
+  border: 2px solid var(--px-ink);
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.map-edit {
+  width: 100%;
+  min-height: 46vh;
+  resize: vertical;
+  box-sizing: border-box;
+}
