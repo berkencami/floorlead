@@ -115,10 +115,11 @@ describe('mapping a project from the office', () => {
     expect(office.snapshot().projectMap?.mapping).toBe(true);
     await expect(office.mapProject(true)).rejects.toThrow(/already mapping/);
     await office.team.wait(id, 10_000);
-    await expect.poll(() => office.snapshot().projectMap?.exists).toBe(true);
+    // Saving runs a few git commands, which are slow on CI's Windows machines.
+    await expect.poll(() => office.snapshot().projectMap?.exists, { timeout: 20_000 }).toBe(true);
     expect(office.snapshot().projectMap).toMatchObject({ mapping: false, changed: 0 });
     expect(await office.mapText()).toMatch(/^# <project name>: project map/);
     expect(office.team.list().some((w) => w.id === id)).toBe(false);
     office.team.stopAll();
-  });
+  }, 60_000);
 });

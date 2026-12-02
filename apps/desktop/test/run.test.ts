@@ -141,7 +141,7 @@ describe('RunController', () => {
     await r.git.run(['commit', '-q', '-m', 'feat: x']);
     s.run.onFilesChanged(['new', 'src/x.ts']);
     s.run.finish('done');
-    await expect.poll(() => s.run.info()!.files).toEqual(['src/x.ts']);
+    await expect.poll(() => s.run.info()!.files, { timeout: 20_000 }).toEqual(['src/x.ts']);
     expect(readFileSync(join(s.dir, 'REPORT.md'), 'utf8')).toMatch(/## Files changed\n\n- src\/x\.ts\n\n/);
   });
 
